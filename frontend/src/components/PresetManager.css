@@ -1,9 +1,9 @@
 .preset-manager {
-  background: #f8f9fa;
-  border-radius: 12px;
+  background: var(--surface-2);
+  border-radius: var(--radius);
   padding: 20px;
   margin: 20px 0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: none;
 }
 
 .preset-header {
@@ -15,13 +15,13 @@
 
 .preset-header h3 {
   margin: 0;
-  color: #333;
+  color: var(--text);
   font-size: 1.3rem;
 }
 
 .preset-action-btn {
   padding: 8px 16px;
-  background: #667eea;
+  background: var(--accent);
   color: white;
   border: none;
   border-radius: 6px;
@@ -33,7 +33,7 @@
 
 .preset-action-btn:hover {
   background: #5568d3;
-  transform: translateY(-1px);
+  transform: none;
 }
 
 .preset-section {
@@ -46,7 +46,7 @@
 
 .preset-section h4 {
   margin: 0 0 12px 0;
-  color: #555;
+  color: var(--text-dim);
   font-size: 1rem;
   font-weight: 600;
 }
@@ -59,8 +59,8 @@
 
 .preset-card {
   position: relative;
-  background: white;
-  border: 2px solid #e0e0e0;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 12px;
   cursor: pointer;
@@ -72,26 +72,26 @@
 }
 
 .preset-card:hover {
-  border-color: #667eea;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+  border-color: var(--accent);
+  transform: none;
+  box-shadow: none;
 }
 
 .preset-card.active {
-  border-color: #667eea;
-  background: #f0f4ff;
-  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+  border-color: var(--accent);
+  background: var(--surface-2);
+  box-shadow: none;
 }
 
 .preset-name {
   font-weight: 600;
-  color: #333;
+  color: var(--text);
   font-size: 0.95rem;
 }
 
 .preset-desc {
   font-size: 0.8rem;
-  color: #666;
+  color: var(--text-dim);
   line-height: 1.3;
 }
 
@@ -106,7 +106,7 @@
   width: 24px;
   height: 24px;
   border: none;
-  background: #ff4444;
+  background: var(--danger);
   color: white;
   border-radius: 50%;
   cursor: pointer;
@@ -122,7 +122,7 @@
 .preset-delete:hover {
   opacity: 1;
   transform: scale(1.1);
-  background: #cc0000;
+  background: var(--danger);
 }
 
 .preset-dialog-overlay {
@@ -139,17 +139,17 @@
 }
 
 .preset-dialog {
-  background: white;
-  border-radius: 12px;
+  background: var(--surface);
+  border-radius: var(--radius);
   padding: 24px;
   width: 90%;
   max-width: 400px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  box-shadow: none;
 }
 
 .preset-dialog h4 {
   margin: 0 0 20px 0;
-  color: #333;
+  color: var(--text);
   font-size: 1.2rem;
 }
 
@@ -157,7 +157,7 @@
   width: 100%;
   padding: 10px;
   margin-bottom: 12px;
-  border: 2px solid #e0e0e0;
+  border: 1px solid var(--line);
   border-radius: 6px;
   font-size: 0.95rem;
   box-sizing: border-box;
@@ -165,7 +165,7 @@
 
 .preset-dialog input:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: var(--accent);
 }
 
 .dialog-actions {
@@ -186,16 +186,16 @@
 }
 
 .dialog-actions button:first-child {
-  background: #e0e0e0;
-  color: #333;
+  background: var(--surface-2);
+  color: var(--text);
 }
 
 .dialog-actions button:first-child:hover {
-  background: #d0d0d0;
+  background: var(--line);
 }
 
 .dialog-actions button:last-child {
-  background: #667eea;
+  background: var(--accent);
   color: white;
 }
 

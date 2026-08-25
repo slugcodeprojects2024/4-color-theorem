@@ -1,15 +1,15 @@
 .custom-color-picker {
     margin: 20px 0;
     padding: 20px;
-    background: #fff;
-    border-radius: 10px;
-    border: 1px solid #e0e0e0;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    box-shadow: none;
     transition: border-color 0.3s ease;
   }
   
   .custom-color-picker.active {
-    border-color: #667eea;
+    border-color: var(--accent);
   }
   
   /* Toggle row */
@@ -24,7 +24,7 @@
     cursor: pointer;
     font-size: 16px;
     font-weight: 500;
-    color: #333;
+    color: var(--text);
   }
   
   .ccp-toggle .toggle-label input[type="checkbox"] {
@@ -36,7 +36,7 @@
   .ccp-toggle .toggle-description {
     margin: 8px 0 0 30px;
     font-size: 14px;
-    color: #666;
+    color: var(--text-dim);
     font-style: italic;
   }
   
@@ -44,7 +44,7 @@
   .ccp-body {
     margin-top: 16px;
     padding-top: 16px;
-    border-top: 1px solid #e0e0e0;
+    border-top: 1px solid var(--line);
   }
   
   /* Swatches grid */
@@ -64,7 +64,7 @@
   .ccp-swatch-label {
     font-size: 13px;
     font-weight: 600;
-    color: #555;
+    color: var(--text-dim);
   }
   
   .ccp-swatch-row {
@@ -87,7 +87,7 @@
   
   .ccp-swatch:hover {
     transform: scale(1.08);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    box-shadow: none;
   }
   
   /* Hide the native input but keep it clickable */
@@ -107,19 +107,19 @@
     flex: 1;
     min-width: 0;
     padding: 8px 10px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--line);
     border-radius: 6px;
     font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
     font-size: 14px;
-    color: #333;
+    color: var(--text);
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }
   
   .ccp-hex-input:focus {
     outline: none;
-    border-color: #667eea;
-    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+    border-color: var(--accent);
+    box-shadow: none;
   }
   
   /* Actions row */
@@ -131,7 +131,7 @@
   
   .ccp-randomize {
     padding: 8px 18px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: var(--accent);
     color: #fff;
     border: none;
     border-radius: 6px;
@@ -142,8 +142,8 @@
   }
   
   .ccp-randomize:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.35);
+    transform: none;
+    box-shadow: none;
   }
   
   /* Preview strip — a horizontal bar showing all 4 colors side by side */

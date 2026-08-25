@@ -1,6 +1,11 @@
 import React from 'react';
 
 const STYLES = [
+  {
+    value: 'ai',
+    label: 'Smart (AI)',
+    description: 'Claude looks at your image and designs a palette that fits it',
+  },
   { value: 'vibrant', label: 'Vibrant', description: 'Bright, bold colors' },
   { value: 'pastel', label: 'Pastel', description: 'Soft, gentle colors' },
   { value: 'earth', label: 'Earth', description: 'Natural, earthy tones' },
@@ -19,7 +24,9 @@ function StyleSelector({ selectedStyle, onStyleChange }) {
         {STYLES.map(style => (
           <button
             key={style.value}
-            className={`style-option ${selectedStyle === style.value ? 'active' : ''}`}
+            className={`style-option ${style.value === 'ai' ? 'ai-option' : ''} ${
+              selectedStyle === style.value ? 'active' : ''
+            }`}
             onClick={() => onStyleChange(style.value)}
             title={style.description}
           >

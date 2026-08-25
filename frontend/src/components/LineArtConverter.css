@@ -1,10 +1,10 @@
 .line-art-converter {
   margin: 20px 0;
   padding: 20px;
-  background: #fff;
-  border-radius: 10px;
-  border: 1px solid #e0e0e0;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  box-shadow: none;
 }
 
 .line-art-toggle {
@@ -18,7 +18,7 @@
   cursor: pointer;
   font-size: 16px;
   font-weight: 500;
-  color: #333;
+  color: var(--text);
 }
 
 .toggle-label input[type="checkbox"] {
@@ -30,14 +30,14 @@
 .toggle-description {
   margin: 8px 0 0 30px;
   font-size: 14px;
-  color: #666;
+  color: var(--text-dim);
   font-style: italic;
 }
 
 .line-art-settings {
   margin-top: 15px;
   padding-top: 15px;
-  border-top: 1px solid #e0e0e0;
+  border-top: 1px solid var(--line);
 }
 
 .setting-group {
@@ -49,16 +49,16 @@
   margin-bottom: 8px;
   font-size: 14px;
   font-weight: 500;
-  color: #333;
+  color: var(--text);
 }
 
 .setting-group select {
   width: 100%;
   padding: 10px;
   border-radius: 5px;
-  border: 1px solid #ddd;
-  background: #fff;
-  color: #333;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
   font-size: 14px;
   cursor: pointer;
 }
@@ -66,15 +66,15 @@
 .setting-group select:focus {
   outline: none;
   border-color: #9b59b6;
-  background: #fff;
-  box-shadow: 0 0 0 2px rgba(155, 89, 182, 0.2);
+  background: var(--surface);
+  box-shadow: none;
 }
 
 .setting-group input[type="range"] {
   width: 100%;
   height: 6px;
   border-radius: 3px;
-  background: #e0e0e0;
+  background: var(--surface-2);
   outline: none;
   -webkit-appearance: none;
 }
@@ -103,6 +103,6 @@
   justify-content: space-between;
   margin-top: 5px;
   font-size: 12px;
-  color: #666;
+  color: var(--text-dim);
 }
 

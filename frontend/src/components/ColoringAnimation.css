@@ -1,9 +1,8 @@
 .coloring-animation {
-  margin-top: 12px;
-  background: #ffffff;
-  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0 var(--radius) var(--radius) var(--radius);
   padding: 16px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
 .coloring-animation-toolbar {
@@ -11,50 +10,60 @@
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .anim-btn {
   padding: 8px 18px;
   border: none;
-  border-radius: 6px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: #fff;
-  font-size: 14px;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #10141a;
+  font-size: 0.88rem;
+  font-weight: 600;
   cursor: pointer;
+  transition: filter 0.12s ease;
 }
-.anim-btn:disabled { opacity: 0.6; cursor: default; }
+.anim-btn:hover:not(:disabled) { filter: brightness(1.12); }
+.anim-btn:disabled { opacity: 0.5; cursor: default; }
 
 .anim-speed {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
-  color: #444;
+  font-size: 0.82rem;
+  color: var(--text-dim);
 }
-.anim-speed input { width: 110px; }
+.anim-speed input { width: 110px; accent-color: var(--accent); }
+.anim-speed span { font-family: var(--font-mono); }
 
 .anim-progress {
   flex: 1;
   min-width: 120px;
-  height: 8px;
-  background: #eee;
-  border-radius: 4px;
+  height: 4px;
+  background: var(--surface-2);
+  border-radius: 2px;
   overflow: hidden;
 }
 .anim-progress-bar {
   height: 100%;
-  background: linear-gradient(90deg, #43e97b, #38f9d7);
+  background: var(--map-green);
   transition: width 0.1s linear;
 }
-.anim-progress-label { font-size: 13px; color: #555; min-width: 42px; }
+.anim-progress-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  min-width: 42px;
+}
 
 .coloring-animation-stage { position: relative; text-align: center; }
 .coloring-animation-canvas {
   max-width: 100%;
   height: auto;
-  border-radius: 8px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: #fff; /* the coloring page itself stays paper-white */
 }
 .anim-loading {
   position: absolute;
@@ -62,6 +71,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #666;
-  font-size: 14px;
+  color: var(--text-dim);
+  font-size: 0.88rem;
 }

@@ -1,15 +1,15 @@
 .stained-glass-viewer {
-  margin-top: 12px;
-  background: #14141d;
-  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0 var(--radius) var(--radius) var(--radius);
   padding: 16px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 }
 .sg-canvas-mount { text-align: center; }
 .sg-canvas-mount canvas {
   max-width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
   cursor: crosshair;
 }
 .sg-toolbar {
@@ -17,18 +17,19 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-top: 10px;
+  margin-top: 12px;
   flex-wrap: wrap;
 }
-.sg-hint { color: #9aa; font-size: 12.5px; }
+.sg-hint { color: var(--text-faint); font-size: 0.82rem; }
 .sg-download {
   padding: 7px 14px;
-  border: 1px solid #556;
-  border-radius: 6px;
-  background: transparent;
-  color: #cdd;
-  font-size: 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.85rem;
   cursor: pointer;
+  transition: border-color 0.12s ease, color 0.12s ease;
 }
-.sg-download:hover { background: #223; }
-.sg-error { color: #f2b3b3; font-size: 13px; }
+.sg-download:hover { border-color: var(--map-green); color: var(--map-green); }
+.sg-error { color: var(--danger); font-size: 0.85rem; }

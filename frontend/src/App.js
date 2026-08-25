@@ -23,6 +23,8 @@ function App() {
   const [processedImage, setProcessedImage] = useState(null);
   const [stats, setStats] = useState(null);
   const [animation, setAnimation] = useState(null);
+  const [aiPalette, setAiPalette] = useState(null);
+  const [aiNote, setAiNote] = useState(null);
   const [lineartImage, setLineartImage] = useState(null);
   const [originalUrl, setOriginalUrl] = useState(null);
   const [error, setError] = useState(null);
@@ -75,6 +77,8 @@ function App() {
     setStats(null);
     setAnimation(null);
     setLineartImage(null);
+    setAiPalette(null);
+    setAiNote(null);
     setOriginalUrl(imageFile ? URL.createObjectURL(imageFile) : null);
     setError(null);
     setSessionId(null);
@@ -142,6 +146,8 @@ function App() {
       setSessionId(result.session_id || null);
       setAnimation(result.animation || null);
       setLineartImage(result.lineart || null);
+      setAiPalette(result.ai_palette || null);
+      setAiNote(result.ai_error || null);
 
       try {
         saveImageToHistory(result.image, getCurrentSettings(), result.stats);
@@ -297,79 +303,36 @@ function App() {
     <div className="App">
       <header className="App-header">
         <h1>Four Color Theorem</h1>
-        <p className="subtitle">
-          Automatic Image Coloring using Graph Theory
-        </p>
-        <div
-          style={{
-            display: 'flex',
-            gap: '10px',
-            marginTop: '15px',
-            flexWrap: 'wrap',
-            justifyContent: 'center',
-          }}
-        >
-          <button
-            className="educational-link"
-            onClick={() => setShowEducationalPage(true)}
-            style={{
-              padding: '10px 20px',
-              background: 'rgba(255, 255, 255, 0.2)',
-              border: '2px solid white',
-              borderRadius: '6px',
-              color: 'white',
-              fontSize: '14px',
-              cursor: 'pointer',
-              transition: 'all 0.3s ease',
-            }}
-          >
-            Learn About the Theorem
-          </button>
-          <button
-            className="gallery-link"
-            onClick={() => setShowGalleryPage(true)}
-            style={{
-              padding: '10px 20px',
-              background: 'rgba(255, 255, 255, 0.2)',
-              border: '2px solid white',
-              borderRadius: '6px',
-              color: 'white',
-              fontSize: '14px',
-              cursor: 'pointer',
-              transition: 'all 0.3s ease',
-            }}
-          >
-            View Example Gallery
-          </button>
+        <div className="color-rule" aria-hidden="true">
+          <span /><span /><span /><span />
         </div>
+        <p className="subtitle">
+          Any map can be colored with four colors so that no two adjacent
+          regions match. Upload an image and watch the proof at work.
+        </p>
+        <nav className="header-nav">
+          <button
+            className="header-link"
+            onClick={() => setShowEducationalPage(true)}
+          >
+            How it works
+          </button>
+          <button
+            className="header-link"
+            onClick={() => setShowGalleryPage(true)}
+          >
+            Example gallery
+          </button>
+        </nav>
       </header>
 
       <main className="App-main">
         {serverStatus === 'disconnected' && (
-          <div
-            className="server-warning"
-            style={{
-              background: '#fff3cd',
-              border: '1px solid #ffc107',
-              borderRadius: '8px',
-              padding: '12px',
-              margin: '20px 0',
-              color: '#856404',
-            }}
-          >
-            <strong>Server Not Connected</strong>
-            <p style={{ margin: '8px 0 0 0', fontSize: '0.9rem' }}>
-              Backend server is not running. Please start it with:{' '}
-              <code
-                style={{
-                  background: '#f0f0f0',
-                  padding: '2px 6px',
-                  borderRadius: '3px',
-                }}
-              >
-                python app.py
-              </code>{' '}
-              in the backend folder.
+          <div className="server-warning">
+            <strong>Server not connected.</strong>
+            <p style={{ margin: '6px 0 0 0' }}>
+              Start the backend with <code>python app.py</code> in the
+              backend folder, then reload this page.
             </p>
           </div>
         )}
@@ -422,18 +385,11 @@ function App() {
             {/* Recolor button: shown when there's a cached session */}
             {sessionId && processedImage && (
               <button
-                className="process-button"
+                className="process-button recolor-button"
                 onClick={handleRecolor}
                 disabled={isProcessing || isRecoloring}
-                style={{
-                  marginTop: '10px',
-                  background: isRecoloring
-                    ? '#ccc'
-                    : 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
-                  color: isRecoloring ? '#666' : '#1a1a2e',
-                }}
               >
-                {isRecoloring ? 'Recoloring…' : 'Recolor (Instant Palette Swap)'}
+                {isRecoloring ? 'Recoloring…' : 'Recolor with selected palette'}
               </button>
             )}
           </div>
@@ -447,6 +403,26 @@ function App() {
             stage={progressStage}
           />
         )}
+
+        {aiPalette && (
+          <div className="ai-palette-panel">
+            <div className="ai-palette-swatches">
+              {aiPalette.colors.map((c, i) => (
+                <span
+                  key={i}
+                  className="ai-palette-swatch"
+                  style={{ background: `rgb(${c[0]}, ${c[1]}, ${c[2]})` }}
+                  title={`rgb(${c[0]}, ${c[1]}, ${c[2]})`}
+                />
+              ))}
+            </div>
+            <span className="ai-palette-name">{aiPalette.name}</span>
+            {aiPalette.rationale && (
+              <span className="ai-palette-rationale">{aiPalette.rationale}</span>
+            )}
+          </div>
+        )}
+        {aiNote && <p className="ai-palette-note">{aiNote}</p>}
 
         {error && (
           <div className="error-message">

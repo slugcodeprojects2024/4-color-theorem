@@ -1,9 +1,9 @@
 .image-history {
-  background: #f8f9fa;
-  border-radius: 12px;
+  background: var(--surface-2);
+  border-radius: var(--radius);
   padding: 20px;
   margin: 20px 0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: none;
 }
 
 .history-header {
@@ -16,13 +16,13 @@
 
 .history-header h3 {
   margin: 0;
-  color: #333;
+  color: var(--text);
   font-size: 1.2rem;
 }
 
 .history-toggle {
   font-size: 1.5rem;
-  color: #667eea;
+  color: var(--accent);
   font-weight: bold;
   width: 30px;
   height: 30px;
@@ -30,12 +30,12 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #e8ecff;
+  background: var(--surface-2);
   transition: all 0.2s ease;
 }
 
 .history-header:hover .history-toggle {
-  background: #d0d8ff;
+  background: var(--line);
   transform: scale(1.1);
 }
 
@@ -45,7 +45,7 @@
 
 .history-empty {
   text-align: center;
-  color: #999;
+  color: var(--text-faint);
   padding: 40px 20px;
   font-style: italic;
 }
@@ -58,17 +58,17 @@
 }
 
 .history-item {
-  background: white;
+  background: var(--surface);
   border-radius: 8px;
   overflow: hidden;
   cursor: pointer;
   transition: all 0.2s ease;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: none;
 }
 
 .history-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: none;
+  box-shadow: none;
 }
 
 .history-item-image {
@@ -76,7 +76,7 @@
   width: 100%;
   padding-top: 100%; /* Square aspect ratio */
   overflow: hidden;
-  background: #f0f0f0;
+  background: var(--surface-2);
 }
 
 .history-item-image img {
@@ -127,19 +127,19 @@
 .history-item-style {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #333;
+  color: var(--text);
   text-transform: capitalize;
 }
 
 .history-item-time {
   font-size: 0.75rem;
-  color: #999;
+  color: var(--text-faint);
 }
 
 .history-clear {
   width: 100%;
   padding: 10px;
-  background: #ff4444;
+  background: var(--danger);
   color: white;
   border: none;
   border-radius: 6px;
@@ -150,7 +150,7 @@
 }
 
 .history-clear:hover {
-  background: #cc0000;
-  transform: translateY(-1px);
+  background: var(--danger);
+  transform: none;
 }
 

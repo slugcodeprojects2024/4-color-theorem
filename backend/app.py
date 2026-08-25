@@ -28,6 +28,7 @@ from core.photo_processor import (
 )
 from core.recolor_cache import recolor_cache, render_from_cache_entry
 from core.animation import build_animation_payload
+from core.smart_palette import suggest_palette, SmartPaletteError
 from utils.image_utils import optimize_image_size, validate_image_file, upscale_image
 
 logging.basicConfig(level=logging.INFO)
@@ -333,6 +334,9 @@ async def recolor_image(
     use_five = use_five_colors.lower() in ("true", "1", "yes", "on")
     max_colors = 5 if use_five else 4
     custom_colors_list = _parse_custom_colors(custom_colors)
+    # Smart palette: reuse the palette Claude designed at process time
+    if style == "ai" and not custom_colors_list and cached.get("ai_palette"):
+        custom_colors_list = cached["ai_palette"]["colors"]
     palette = _get_palette(style, custom_colors_list, max_colors)
 
     start = time.time()
@@ -450,6 +454,22 @@ def process_pipeline(
     optional `animation` payload for the real-time coloring window.
     """
     max_colors = 5 if use_five_colors else 4
+
+    # Smart palette: ask Claude to analyze the image and design a
+    # contextually appropriate palette. Fails soft to the vibrant stock
+    # palette so processing never breaks on an API/network issue.
+    ai_palette = None
+    ai_error = None
+    if style == "ai" and not custom_colors:
+        if progress_cb:
+            progress_cb("Analyzing image with Claude", 3)
+        try:
+            ai_palette = suggest_palette(image_np, max_colors)
+            custom_colors = ai_palette["colors"]
+        except SmartPaletteError as e:
+            logger.warning(f"Smart palette unavailable: {e}")
+            ai_error = str(e)
+
     palette = _get_palette(style, custom_colors, max_colors)
 
     lineart_b64 = None
@@ -533,6 +553,8 @@ def process_pipeline(
     recolor_data["stained_glass"] = stained_glass_enabled
     recolor_data["size_metadata"] = size_metadata
     recolor_data["stats"] = stats
+    if ai_palette:
+        recolor_data["ai_palette"] = ai_palette
     session_id = recolor_cache.put(recolor_data)
 
     stats_dict = {
@@ -562,6 +584,11 @@ def process_pipeline(
         result["lineart"] = lineart_b64
     if animation:
         result["animation"] = animation
+    if ai_palette:
+        result["ai_palette"] = ai_palette
+    if ai_error:
+        result["ai_error"] = ("Smart palette unavailable; "
+                              "used the Vibrant palette instead.")
     return result
 
 
