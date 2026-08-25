@@ -43,29 +43,40 @@ def _encode_jpeg_b64(image_np: np.ndarray) -> str:
     return base64.standard_b64encode(buf.getvalue()).decode()
 
 
-def _build_prompt(max_colors: int) -> str:
-    return f"""You are choosing a color palette for a four-color-theorem \
-coloring app. The attached image will be divided into regions and each \
-region filled with ONE of exactly {max_colors} flat colors, with black \
-line work drawn on top.
-
-Look at the image's subject and mood, then design a palette of exactly \
-{max_colors} colors that suits it contextually (an ocean scene suggests \
+def _build_prompt(max_colors: int, is_lineart: bool) -> str:
+    if is_lineart:
+        context = """The attached image is an UNCOLORED coloring book page \
+(black line art on white). First identify what the drawing depicts, then \
+design the palette you would use to color that subject in."""
+    else:
+        context = """The attached image is a photograph. It will be \
+converted to line art and then colored. First identify the scene, then \
+design a palette that suits it contextually (an ocean scene suggests \
 water and sand tones, a desert suggests warm earth, a night scene \
-suggests deep cool colors, and so on).
+suggests deep cool colors, and so on)."""
+
+    return f"""You are choosing a color palette for a four-color-theorem \
+coloring app. The image will be divided into regions and each region \
+filled with ONE of exactly {max_colors} flat colors, with black line work \
+drawn on top.
+
+{context}
 
 Rules for the palette:
 - Exactly {max_colors} colors as RGB triplets, each channel 0-255.
 - Colors must be clearly distinguishable from each other.
-- Every color must contrast well against black lines: keep each \
-channel-weighted luminance above roughly 60.
+- Every color must contrast well against black lines: keep each color's \
+luminance above roughly 60.
 - Spread the luminances out (include at least one darker and one \
 lighter color) so shading structure reads well.
 - Flat, print-friendly colors; avoid near-black and pure white.
+- Give each color a short role describing what it is meant to paint.
 
 Respond with ONLY a JSON object, no markdown fences, no prose:
-{{"name": "<2-4 word palette name>", "rationale": "<one sentence on why \
-this palette fits the image>", "colors": [[r,g,b], ...]}}"""
+{{"subject": "<one short sentence: what you see in the image>", \
+"name": "<2-4 word palette name>", \
+"rationale": "<one sentence on why this palette fits>", \
+"colors": [{{"rgb": [r,g,b], "role": "<2-4 words>"}}, ...]}}"""
 
 
 def _parse_response(text: str, max_colors: int) -> Dict:
@@ -79,28 +90,39 @@ def _parse_response(text: str, max_colors: int) -> Dict:
         raise SmartPaletteError("No JSON object in model response")
     data = json.loads(cleaned[start:end + 1])
 
-    colors = data.get("colors")
-    if not isinstance(colors, list) or len(colors) < max_colors:
+    raw = data.get("colors")
+    if not isinstance(raw, list) or len(raw) < max_colors:
         raise SmartPaletteError("Response missing colors")
-    palette = []
-    for c in colors[:max_colors]:
-        if not isinstance(c, (list, tuple)) or len(c) != 3:
-            raise SmartPaletteError(f"Bad color entry: {c!r}")
-        palette.append([int(np.clip(int(v), 0, 255)) for v in c])
+
+    palette, roles = [], []
+    for entry in raw[:max_colors]:
+        if isinstance(entry, dict):
+            rgb = entry.get("rgb")
+            role = str(entry.get("role", ""))[:40]
+        else:  # tolerate the bare [[r,g,b]] shape
+            rgb, role = entry, ""
+        if not isinstance(rgb, (list, tuple)) or len(rgb) != 3:
+            raise SmartPaletteError(f"Bad color entry: {entry!r}")
+        palette.append([int(np.clip(int(v), 0, 255)) for v in rgb])
+        roles.append(role)
 
     return {
+        "subject": str(data.get("subject", ""))[:200],
         "name": str(data.get("name", "Smart palette"))[:60],
         "rationale": str(data.get("rationale", ""))[:300],
         "colors": palette,
+        "roles": roles,
     }
 
 
-def suggest_palette(image_np: np.ndarray, max_colors: int = 4) -> Dict:
+def suggest_palette(image_np: np.ndarray, max_colors: int = 4,
+                    is_lineart: bool = False) -> Dict:
     """
-    Ask Claude for a contextually appropriate palette.
+    Ask Claude to identify the image and design a fitting palette.
 
-    Returns {"name", "rationale", "colors": [[r,g,b] * max_colors]}.
-    Raises SmartPaletteError on any failure (no key, network, bad JSON).
+    Returns {"subject", "name", "rationale", "colors": [[r,g,b]],
+    "roles": [str]}. Raises SmartPaletteError on any failure
+    (no key, network, bad JSON).
     """
     api_key = os.environ.get("ANTHROPIC_API_KEY")
     if not api_key:
@@ -128,7 +150,7 @@ def suggest_palette(image_np: np.ndarray, max_colors: int = 4) -> Dict:
                             "data": _encode_jpeg_b64(image_np),
                         },
                     },
-                    {"type": "text", "text": _build_prompt(max_colors)},
+                    {"type": "text", "text": _build_prompt(max_colors, is_lineart)},
                 ],
             }],
         )
@@ -142,5 +164,6 @@ def suggest_palette(image_np: np.ndarray, max_colors: int = 4) -> Dict:
         raise SmartPaletteError(f"Claude API call failed: {e}") from e
 
     result = _parse_response(text, max_colors)
-    logger.info(f"Smart palette '{result['name']}': {result['colors']}")
+    logger.info(f"Smart palette '{result['name']}' "
+                f"(subject: {result['subject']}): {result['colors']}")
     return result

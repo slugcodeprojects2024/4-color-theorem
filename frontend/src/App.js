@@ -406,20 +406,30 @@ function App() {
 
         {aiPalette && (
           <div className="ai-palette-panel">
+            {aiPalette.subject && (
+              <div className="ai-palette-head">
+                <span className="ai-palette-label">Claude identified</span>
+                <span className="ai-palette-subject">{aiPalette.subject}</span>
+              </div>
+            )}
             <div className="ai-palette-swatches">
               {aiPalette.colors.map((c, i) => (
-                <span
-                  key={i}
-                  className="ai-palette-swatch"
-                  style={{ background: `rgb(${c[0]}, ${c[1]}, ${c[2]})` }}
-                  title={`rgb(${c[0]}, ${c[1]}, ${c[2]})`}
-                />
+                <div key={i} className="ai-swatch">
+                  <span
+                    className="ai-palette-swatch"
+                    style={{ background: `rgb(${c[0]}, ${c[1]}, ${c[2]})` }}
+                    title={`rgb(${c[0]}, ${c[1]}, ${c[2]})`}
+                  />
+                  {aiPalette.roles && aiPalette.roles[i] && (
+                    <span className="ai-swatch-role">{aiPalette.roles[i]}</span>
+                  )}
+                </div>
               ))}
             </div>
-            <span className="ai-palette-name">{aiPalette.name}</span>
-            {aiPalette.rationale && (
-              <span className="ai-palette-rationale">{aiPalette.rationale}</span>
-            )}
+            <p className="ai-palette-meta">
+              <span className="ai-palette-name">{aiPalette.name}</span>
+              {aiPalette.rationale && <> — {aiPalette.rationale}</>}
+            </p>
           </div>
         )}
         {aiNote && <p className="ai-palette-note">{aiNote}</p>}

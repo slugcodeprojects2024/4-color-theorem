@@ -462,10 +462,17 @@ def process_pipeline(
     ai_error = None
     if style == "ai" and not custom_colors:
         if progress_cb:
-            progress_cb("Analyzing image with Claude", 3)
+            progress_cb("Asking Claude what the image shows", 3)
         try:
-            ai_palette = suggest_palette(image_np, max_colors)
+            # Photo->lineart uploads are photos; otherwise let auto-detect
+            # decide whether Claude is looking at an uncolored page.
+            input_is_lineart = (not force_photo_pipeline
+                                and is_coloring_book(image_np))
+            ai_palette = suggest_palette(image_np, max_colors,
+                                         is_lineart=input_is_lineart)
             custom_colors = ai_palette["colors"]
+            if progress_cb and ai_palette.get("subject"):
+                progress_cb(f"Claude sees: {ai_palette['subject']}", 6)
         except SmartPaletteError as e:
             logger.warning(f"Smart palette unavailable: {e}")
             ai_error = str(e)
