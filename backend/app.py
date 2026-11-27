@@ -34,6 +34,46 @@ from utils.image_utils import optimize_image_size, validate_image_file, upscale_
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
+
+def _load_local_env() -> None:
+    """Load backend/.env into os.environ without overwriting existing vars."""
+    candidates = [
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"),
+        ".env",
+    ]
+    seen = set()
+    for path in candidates:
+        path = os.path.abspath(path)
+        if path in seen or not os.path.isfile(path):
+            continue
+        seen.add(path)
+        with open(path, encoding="utf-8") as fh:
+            for raw in fh:
+                line = raw.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                if line.startswith("export "):
+                    line = line[7:].strip()
+                key, _, value = line.partition("=")
+                key = key.strip()
+                value = value.strip()
+                if (len(value) >= 2 and value[0] == value[-1]
+                        and value[0] in "\"'"):
+                    value = value[1:-1]
+                if key and key not in os.environ:
+                    os.environ[key] = value
+
+
+_load_local_env()
+if os.environ.get("ANTHROPIC_API_KEY"):
+    logger.info("Smart palette: ANTHROPIC_API_KEY is set")
+else:
+    logger.warning(
+        "Smart palette: ANTHROPIC_API_KEY is not set; "
+        "AI palette will fall back to Vibrant. "
+        "Put the key in backend/.env or export it in this shell."
+    )
+
 app = FastAPI(title="4-Color Theorem API")
 
 limiter = Limiter(key_func=get_remote_address)
@@ -594,8 +634,10 @@ def process_pipeline(
     if ai_palette:
         result["ai_palette"] = ai_palette
     if ai_error:
-        result["ai_error"] = ("Smart palette unavailable; "
-                              "used the Vibrant palette instead.")
+        result["ai_error"] = (
+            f"Smart palette unavailable ({ai_error}); "
+            "used the Vibrant palette instead."
+        )
     return result
 
 
