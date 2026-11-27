@@ -33,7 +33,8 @@ RUN pip install --no-cache-dir --upgrade pip && \
 
 # Copy backend application code and the compiled React frontend.
 COPY backend/ .
-COPY --from=frontend-build /frontend/build ./static
+COPY --from=frontend-build /frontend/build/index.html ./static/index.html
+COPY --from=frontend-build /frontend/build/static ./static
 
 # Drop privileges
 RUN chown -R app:app /app
