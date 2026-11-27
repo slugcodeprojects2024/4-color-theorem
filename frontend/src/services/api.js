@@ -288,7 +288,7 @@ export const previewImage = async (imageFile, options = {}) => {
 
 export const checkServerStatus = async () => {
   try {
-    const response = await api.get('/');
+    const response = await api.get('/health');
     return response.data;
   } catch (error) {
     throw new Error('Server is not available');
