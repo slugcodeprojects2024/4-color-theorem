@@ -3,7 +3,7 @@ FROM node:20-alpine AS frontend-build
 
 WORKDIR /frontend
 COPY frontend/package*.json ./
-RUN npm ci
+RUN npm ci --onnxruntime-node-install-cuda=skip
 COPY frontend/ ./
 RUN npm run build
 
