@@ -7,7 +7,7 @@ app = 'fourcolordemo'
 primary_region = 'sjc'
 
 [build]
-  dockerfile = 'backend/Dockerfile'
+  dockerfile = 'Dockerfile'
 
 [http_service]
   internal_port = 8000

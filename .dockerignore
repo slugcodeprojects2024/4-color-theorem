@@ -1,0 +1,12 @@
+.git
+.git/**
+.venv
+venv
+**/.venv
+**/venv
+frontend/node_modules
+frontend/build
+**/__pycache__
+*.pyc
+*.pyo
+*.log
